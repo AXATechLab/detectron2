@@ -40,7 +40,10 @@ def shapes_to_tensor(x: List[int], device: Optional[torch.device] = None) -> tor
 
 def check_if_dynamo_compiling():
     if TORCH_VERSION >= (1, 14):
-        from torch._dynamo import is_compiling
+        try:
+            from torch.compiler import is_compiling
+        except ImportError:
+            from torch._dynamo import is_compiling
 
         return is_compiling()
     else:
